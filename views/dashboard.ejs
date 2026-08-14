@@ -1,0 +1,189 @@
+<%- include('layouts/main') -%>
+
+<div class="dashboard-container">
+    <div class="content-header">
+        <h1 class="page-title">Dashboard</h1>
+        <div class="date-weather">
+            <div class="date-widget">
+                <i class="far fa-calendar-alt"></i>
+                <span id="dateWidget"></span>
+            </div>
+            <div class="weather-widget">
+                <i class="fas fa-cloud-sun"></i>
+                <span id="weatherWidget">Loading...</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="welcome-card">
+        <div class="welcome-content">
+            <h2 class="welcome-title">Welcome back, <%= user.username %>!</h2>
+            <p class="welcome-subtitle">Here's what's happening with your admin panel today.</p>
+            <div class="d-flex flex-wrap gap-2">
+               <!--  <a href="/blogs/new" class="btn btn-glass">
+                    <i class="fas fa-plus me-2"></i>
+                    New Blog Post
+                </a>
+                <a href="/events/new" class="btn btn-glass">
+                    <i class="fas fa-plus me-2"></i>
+                    New Event
+                </a> -->
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 col-lg-3">
+            <div class="glass-card stat-card">
+                <div class="stat-icon primary">
+                    <i class="fas fa-blog"></i>
+                </div>
+                <div class="stat-title">Total Blogs</div>
+                <!-- <div class="stat-value">24</div> -->
+                <div class="mt-3">
+                    <a href="/blogs" class="btn btn-glass btn-sm w-100">
+                        Manage Blogs
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="glass-card stat-card">
+                <div class="stat-icon success">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <div class="stat-title">Upcoming Events</div>
+                <!-- <div class="stat-value">5</div> -->
+                <div class="mt-3">
+                    <a href="/events" class="btn btn-glass btn-sm w-100">
+                        Manage Events
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="glass-card stat-card">
+                <div class="stat-icon info">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <div class="stat-title">Achievements</div>
+                <!-- <div class="stat-value">12</div> -->
+                <div class="mt-3">
+                    <a href="/achievements" class="btn btn-glass btn-sm w-100">
+                        Manage Achievements
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="glass-card stat-card">
+                <div class="stat-icon warning">
+                    <i class="fas fa-address-book"></i>
+                </div>
+                <div class="stat-title">New Contacts</div>
+                <!-- <div class="stat-value">8</div> -->
+                <div class="mt-3">
+                    <a href="/contacts" class="btn btn-glass btn-sm w-100">
+                        View Contacts
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <!-- <div class="col-md-8">
+            <div class="glass-card">
+                <h3 class="mb-4">Recent Activity</h3>
+                <div class="activity-list">
+                    <div class="d-flex align-items-center mb-3 pb-3 border-bottom border-secondary">
+                        <div class="activity-icon me-3">
+                            <i class="fas fa-blog text-primary"></i>
+                        </div>
+                        <div class="activity-details flex-grow-1">
+                            <div class="activity-title">New blog post published</div>
+                            <div class="activity-time text-secondary">2 hours ago</div>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center mb-3 pb-3 border-bottom border-secondary">
+                        <div class="activity-icon me-3">
+                            <i class="fas fa-calendar-alt text-success"></i>
+                        </div>
+                        <div class="activity-details flex-grow-1">
+                            <div class="activity-title">Event "Annual Meeting" created</div>
+                            <div class="activity-time text-secondary">5 hours ago</div>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center mb-3 pb-3 border-bottom border-secondary">
+                        <div class="activity-icon me-3">
+                            <i class="fas fa-trophy text-info"></i>
+                        </div>
+                        <div class="activity-details flex-grow-1">
+                            <div class="activity-title">New achievement added</div>
+                            <div class="activity-time text-secondary">Yesterday</div>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <div class="activity-icon me-3">
+                            <i class="fas fa-address-book text-warning"></i>
+                        </div>
+                        <div class="activity-details flex-grow-1">
+                            <div class="activity-title">3 new contact submissions</div>
+                            <div class="activity-time text-secondary">2 days ago</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div> -->
+        <div class="col-md-12">
+            <div class="glass-card">
+                <h3 class="mb-4">Quick Actions</h3>
+                <div class="d-grid gap-2">
+                    <a href="/blogs/add" class="btn btn-glass text-start">
+                        <i class="fas fa-plus me-2"></i>
+                        Create New Blog Post
+                    </a>
+                    <a href="/events/add" class="btn btn-glass text-start">
+                        <i class="fas fa-plus me-2"></i>
+                        Create New Event
+                    </a>
+                    <a href="/achievements/add" class="btn btn-glass text-start">
+                        <i class="fas fa-plus me-2"></i>
+                        Add New Achievement
+                    </a>
+                    <a href="/contacts" class="btn btn-glass text-start">
+                        <i class="fas fa-envelope me-2"></i>
+                        Check Messages
+                    </a>
+                    <!-- <a href="/settings" class="btn btn-glass text-start">
+                        <i class="fas fa-cog me-2"></i>
+                        Settings
+                    </a> -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.dashboard-container {
+    margin-left: 260px;
+    padding: 2rem;
+    transition: all 0.3s ease;
+}
+
+@media (max-width: 992px) {
+    .dashboard-container {
+        margin-left: 240px;
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-container {
+        margin-left: 0;
+        padding: 1rem;
+        padding-top: 4rem;
+    }
+}
+</style>

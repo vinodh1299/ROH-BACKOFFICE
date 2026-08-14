@@ -1,0 +1,441 @@
+<%- include('../layouts/main') -%>
+
+<div class="dashboard-container">
+    <div class="content-header">
+        <h1 class="page-title">Contacts</h1>
+        <div class="d-flex gap-2">
+            <button class="btn btn-glass" id="exportBtn">
+                <i class="fas fa-download me-2"></i>
+                Export
+            </button>
+        </div>
+    </div>
+
+    <% if (success && success.length > 0) { %>
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <%= success %>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    <% } %>
+
+    <% if (error && error.length > 0) { %>
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <%= error %>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    <% } %>
+
+    <div class="glass-card">
+        
+
+        <% if (contacts.length === 0) { %>
+            <div class="empty-state text-center py-5">
+                <div class="empty-icon mb-4">
+                    <i class="fas fa-address-book"></i>
+                </div>
+                <h4>No contacts found</h4>
+                <p class="text-secondary mb-4">No contact entries available</p>
+            </div>
+        <% } else { %>
+            <div class="table-responsive">
+                <table id="contactsTable" class="modern-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Age</th>
+                            <th>Date of Birth</th>
+                            <th>Phone 1</th>
+                            <th>Phone 2</th>
+                            <th>Email</th>
+                            <th>Address</th>
+                            <th>Diagnosis</th>
+                            <th>Location Pref</th>
+                            <th>Reports</th>
+                            <th>Created At</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% contacts.forEach(contact => { %>
+                            <tr>
+                                <td><span class="id-badge">#<%= contact.id %></span></td>
+                                <td>
+                                    <div class="contact-name">
+                                        <div class="contact-avatar">
+                                            <%= contact.name.charAt(0).toUpperCase() %>
+                                        </div>
+                                        <span><%= contact.name %></span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="age-badge"><%= contact.age %></span>
+                                </td>
+                                <td>
+                                    <div class="contact-dob">
+                                        <i class="far fa-calendar me-2"></i>
+                                        <%= contact.dob ? new Date(contact.dob).toLocaleDateString('en-GB') : 'N/A' %>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="contact-phone">
+                                        <i class="fas fa-phone me-2"></i>
+                                        <%= contact.phone1 %>
+                                    </div>
+                                </td>
+                                <td>
+                                    <% if (contact.phone2) { %>
+                                        <div class="contact-phone">
+                                            <i class="fas fa-phone me-2"></i>
+                                            <%= contact.phone2 %>
+                                        </div>
+                                    <% } else { %>
+                                        <span class="no-data">N/A</span>
+                                    <% } %>
+                                </td>
+                                <td>
+                                    <% if (contact.email) { %>
+                                        <div class="contact-phone">
+                                            <i class="far fa-envelope me-2"></i>
+                                            <%= contact.email %>
+                                        </div>
+                                    <% } else { %>
+                                        <span class="no-data">N/A</span>
+                                    <% } %>
+                                </td>
+                                <td>
+                                    <div class="contact-address">
+                                        <i class="fas fa-map-marker-alt me-2"></i>
+                                        <%= contact.address %>
+                                    </div>
+                                </td>
+                                <td>
+                                    <% if (contact.diagnosis) { %>
+                                        <span class="badge-diagnosis"><%= contact.diagnosis %></span>
+                                    <% } else { %>
+                                        <span class="no-data">N/A</span>
+                                    <% } %>
+                                </td>
+                                <td>
+                                    <% if (contact.location_preference) { %>
+                                        <span class="badge-location"><i class="fas fa-location-dot me-1"></i><%= contact.location_preference %></span>
+                                    <% } else { %>
+                                        <span class="no-data">N/A</span>
+                                    <% } %>
+                                </td>
+                                <td>
+                                    <% if (contact.reports && Array.isArray(contact.reports) && contact.reports.length > 0) { %>
+                                        <div class="d-flex flex-column gap-1">
+                                            <% contact.reports.forEach((report, idx) => { %>
+                                                <a href="<%= report.data %>" download="<%= report.name || ('Report-' + (idx+1)) %>" class="btn btn-xs btn-outline-primary py-0 px-2 text-nowrap" style="font-size: 0.75rem;">
+                                                    <i class="fas fa-file-download me-1"></i> <%= report.name || ('Report ' + (idx+1)) %>
+                                                </a>
+                                            <% }) %>
+                                        </div>
+                                    <% } else { %>
+                                        <span class="no-data">No Reports</span>
+                                    <% } %>
+                                </td>
+                                <td>
+                                    <div class="contact-date">
+                                        <i class="far fa-clock me-2"></i>
+                                        <%= contact.created_at ? new Date(contact.created_at).toLocaleDateString('en-GB') : 'N/A' %>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <a href="/contacts/delete/<%= contact.id %>" class="action-btn delete" title="Delete" 
+                                           onclick="return confirm('Are you sure you want to delete this contact?')">
+                                            <i class="fas fa-trash"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+        <% } %>
+    </div>
+</div>
+
+<style>
+.dashboard-container {
+    margin-left: 260px;
+    padding: 2rem;
+    transition: all 0.3s ease;
+}
+
+.card-header-custom {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.search-box .input-group {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.search-box .input-group-text {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+}
+
+.search-box .form-control {
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    padding-right: 1rem;
+}
+
+.search-box .form-control:focus {
+    box-shadow: none;
+}
+
+.empty-state {
+    padding: 3rem 1rem;
+}
+
+.empty-icon {
+    font-size: 4rem;
+    color: var(--primary-color);
+    opacity: 0.7;
+}
+
+.modern-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.modern-table thead th {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 1rem;
+    text-align: left;
+    font-weight: 600;
+    color: var(--text-secondary);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.modern-table tbody tr {
+    transition: all 0.2s ease;
+}
+
+.modern-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.modern-table tbody td {
+    padding: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    vertical-align: middle;
+}
+
+.id-badge {
+    background: rgba(99, 102, 241, 0.2);
+    color: var(--primary-color);
+    padding: 0.25rem 0.5rem;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.contact-name {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.contact-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+    font-size: 0.875rem;
+}
+
+.age-badge {
+    background: rgba(16, 185, 129, 0.2);
+    color: #10b981;
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.badge-diagnosis {
+    background: rgba(245, 158, 11, 0.2);
+    color: #f59e0b;
+    padding: 0.25rem 0.6rem;
+    border-radius: 8px;
+    font-size: 0.825rem;
+    font-weight: 500;
+    display: inline-block;
+}
+
+.badge-location {
+    background: rgba(14, 165, 233, 0.2);
+    color: #0ea5e9;
+    padding: 0.25rem 0.6rem;
+    border-radius: 8px;
+    font-size: 0.825rem;
+    font-weight: 500;
+    display: inline-block;
+}
+
+.contact-dob, .contact-phone, .contact-address, .contact-date {
+    display: flex;
+    align-items: center;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.no-data {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    opacity: 0.7;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.action-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    color: var(--text-secondary);
+}
+
+.action-btn:hover {
+    transform: translateY(-2px);
+}
+
+.action-btn.view:hover {
+    background: rgba(6, 182, 212, 0.2);
+    color: #06b6d4;
+}
+
+.action-btn.delete:hover {
+    background: rgba(239, 68, 68, 0.2);
+    color: #ef4444;
+}
+
+@media (max-width: 992px) {
+    .dashboard-container {
+        margin-left: 240px;
+        padding: 1.5rem;
+    }
+    
+    .card-header-custom {
+        flex-direction: column;
+        align-items: flex-start !important;
+        gap: 1rem;
+    }
+    
+    .card-header-custom > div {
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-container {
+        margin-left: 0;
+        padding: 1rem;
+        padding-top: 4rem;
+    }
+    
+    .modern-table {
+        font-size: 0.875rem;
+    }
+    
+    .modern-table thead th,
+    .modern-table tbody td {
+        padding: 0.75rem 0.5rem;
+    }
+    
+    .contact-name {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.25rem;
+    }
+    
+    .contact-avatar {
+        width: 28px;
+        height: 28px;
+        font-size: 0.75rem;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+    
+    .action-btn {
+        width: 32px;
+        height: 32px;
+    }
+}
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Initialize DataTable if needed
+        if (typeof $ !== 'undefined' && $.fn.DataTable) {
+            $('#contactsTable').DataTable({
+                responsive: true,
+                order: [[0, 'desc']],
+                pageLength: 10,
+                dom: '<"d-flex justify-content-between align-items-center mb-3"lf>rtip',
+                language: {
+                    search: "",
+                    searchPlaceholder: "Search contacts...",
+                    lengthMenu: "Show _MENU_ entries",
+                    info: "Showing _START_ to _END_ of _TOTAL_ entries",
+                    paginate: {
+                        first: "First",
+                        last: "Last",
+                        next: "Next",
+                        previous: "Previous"
+                    }
+                }
+            });
+        }
+        
+        // Custom search functionality
+        const searchInput = document.getElementById('searchInput');
+        if (searchInput) {
+            searchInput.addEventListener('keyup', function() {
+                const searchTerm = this.value.toLowerCase();
+                const rows = document.querySelectorAll('#contactsTable tbody tr');
+                
+                rows.forEach(row => {
+                    const text = row.textContent.toLowerCase();
+                    row.style.display = text.includes(searchTerm) ? '' : 'none';
+                });
+            });
+        }
+        
+        // Export functionality
+        const exportBtn = document.getElementById('exportBtn');
+        if (exportBtn) {
+            exportBtn.addEventListener('click', function() {
+                // In a real implementation, this would generate and download a CSV/Excel file
+                // For demo purposes, we'll just show an alert
+                alert('Export functionality would be implemented here. This would generate a CSV or Excel file with all contact data.');
+            });
+        }
+    });
+</script>

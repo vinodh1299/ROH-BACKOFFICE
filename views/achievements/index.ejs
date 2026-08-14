@@ -1,0 +1,496 @@
+<%- include('../layouts/main') -%>
+
+<div class="dashboard-container">
+    <div class="content-header">
+        <h1 class="page-title">Achievements</h1>
+        <div class="d-flex gap-2">
+            <div class="view-toggle btn-group" role="group">
+                <button type="button" class="btn btn-glass active" id="tableView">
+                    <i class="fas fa-list"></i>
+                </button>
+                <button type="button" class="btn btn-glass" id="cardView">
+                    <i class="fas fa-th-large"></i>
+                </button>
+            </div>
+            <a href="/achievements/add" class="btn btn-glass">
+                <i class="fas fa-plus me-2"></i>
+                Add Achievement
+            </a>
+        </div>
+    </div>
+
+    <div class="glass-card">
+        
+
+        <% if (achievements.length === 0) { %>
+            <div class="empty-state text-center py-5">
+                <div class="empty-icon mb-4">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <h4>No achievements found</h4>
+                <p class="text-secondary mb-4">Get started by adding your first achievement</p>
+                <a href="/achievements/add" class="btn btn-glass">
+                    <i class="fas fa-plus me-2"></i>
+                    Add Achievement
+                </a>
+            </div>
+        <% } else { %>
+            <!-- Table View -->
+            <div id="tableViewContent">
+                <div class="table-responsive">
+                    <table id="achievementsTable" class="modern-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Title</th>
+                                
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% achievements.forEach(achievement => { %>
+                                <tr>
+                                    <td><span class="id-badge">#<%= achievement.id %></span></td>
+                                    <td>
+                                        <div class="achievement-title">
+                                            <%= achievement.title %>
+                                        </div>
+                                    </td>
+                                    
+                                    <td>
+                                        <div class="action-buttons">
+                                            <a href="/achievements/edit/<%= achievement.id %>" class="action-btn edit" title="Edit">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <a href="/achievements/delete/<%= achievement.id %>" class="action-btn delete" title="Delete" 
+                                               onclick="return confirm('Are you sure you want to delete this achievement?')">
+                                                <i class="fas fa-trash"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Card View (Hidden by default) -->
+            <div id="cardViewContent" style="display: none;">
+                <div class="row">
+                    <% achievements.forEach(achievement => { %>
+                        <div class="col-md-6 col-lg-4 mb-4">
+                            <div class="achievement-card">
+                                <div class="achievement-icon">
+                                    <i class="fas fa-trophy"></i>
+                                </div>
+                                <div class="achievement-content">
+                                    <h4 class="achievement-title"><%= achievement.title %></h4>
+                                    <div class="achievement-meta">
+                                        <span class="category-badge <%= achievement.category || 'academic' %>">
+                                            <%= achievement.category || 'Academic' %>
+                                        </span>
+                                        <span class="achievement-date">
+                                            <%= achievement.date ? new Date(achievement.date).toLocaleDateString() : 'N/A' %>
+                                        </span>
+                                    </div>
+                                    <p class="achievement-description">
+                                        <%= achievement.description || 'No description available for this achievement.' %>
+                                    </p>
+                                    <div class="achievement-actions">
+                                       
+                                        <a href="/achievements/edit/<%= achievement.id %>" class="action-btn edit" title="Edit">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        <a href="/achievements/delete/<%= achievement.id %>" class="action-btn delete" title="Delete" 
+                                           onclick="return confirm('Are you sure you want to delete this achievement?')">
+                                            <i class="fas fa-trash"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    <% }) %>
+                </div>
+            </div>
+        <% } %>
+    </div>
+</div>
+
+<style>
+.dashboard-container {
+    margin-left: 260px;
+    padding: 2rem;
+    transition: all 0.3s ease;
+}
+
+.card-header-custom {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.search-box .input-group {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.search-box .input-group-text {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+}
+
+.search-box .form-control {
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    padding-right: 1rem;
+}
+
+.search-box .form-control:focus {
+    box-shadow: none;
+}
+
+.empty-state {
+    padding: 3rem 1rem;
+}
+
+.empty-icon {
+    font-size: 4rem;
+    color: var(--primary-color);
+    opacity: 0.7;
+}
+
+.modern-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.modern-table thead th {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 1rem;
+    text-align: left;
+    font-weight: 600;
+    color: var(--text-secondary);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.modern-table tbody tr {
+    transition: all 0.2s ease;
+}
+
+.modern-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.modern-table tbody td {
+    padding: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    vertical-align: middle;
+}
+
+.id-badge {
+    background: rgba(99, 102, 241, 0.2);
+    color: var(--primary-color);
+    padding: 0.25rem 0.5rem;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.achievement-title {
+    font-weight: 500;
+    max-width: 300px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.achievement-date {
+    display: flex;
+    align-items: center;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.category-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.category-badge.academic {
+    background: rgba(99, 102, 241, 0.2);
+    color: var(--primary-color);
+}
+
+.category-badge.sports {
+    background: rgba(16, 185, 129, 0.2);
+    color: #10b981;
+}
+
+.category-badge.cultural {
+    background: rgba(236, 72, 153, 0.2);
+    color: #ec4899;
+}
+
+.category-badge.community {
+    background: rgba(245, 158, 11, 0.2);
+    color: #f59e0b;
+}
+
+.status-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.status-badge.completed {
+    background: rgba(16, 185, 129, 0.2);
+    color: #10b981;
+}
+
+.status-badge.in-progress {
+    background: rgba(245, 158, 11, 0.2);
+    color: #f59e0b;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.action-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    color: var(--text-secondary);
+}
+
+.action-btn:hover {
+    transform: translateY(-2px);
+}
+
+.action-btn.view:hover {
+    background: rgba(6, 182, 212, 0.2);
+    color: #06b6d4;
+}
+
+.action-btn.edit:hover {
+    background: rgba(245, 158, 11, 0.2);
+    color: #f59e0b;
+}
+
+.action-btn.delete:hover {
+    background: rgba(239, 68, 68, 0.2);
+    color: #ef4444;
+}
+
+/* Card View Styles */
+.achievement-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 1.5rem;
+    height: 100%;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.achievement-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+}
+
+.achievement-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+.achievement-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+}
+
+.achievement-content .achievement-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    white-space: normal;
+    max-width: 100%;
+}
+
+.achievement-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.achievement-description {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.achievement-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
+
+@media (max-width: 992px) {
+    .dashboard-container {
+        margin-left: 240px;
+        padding: 1.5rem;
+    }
+    
+    .card-header-custom {
+        flex-direction: column;
+        align-items: flex-start !important;
+        gap: 1rem;
+    }
+    
+    .card-header-custom > div {
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-container {
+        margin-left: 0;
+        padding: 1rem;
+        padding-top: 4rem;
+    }
+    
+    .modern-table {
+        font-size: 0.875rem;
+    }
+    
+    .modern-table thead th,
+    .modern-table tbody td {
+        padding: 0.75rem 0.5rem;
+    }
+    
+    .achievement-title {
+        max-width: 200px;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+    
+    .action-btn {
+        width: 32px;
+        height: 32px;
+    }
+    
+    .achievement-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+}
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Initialize DataTable if needed
+        if (typeof $ !== 'undefined' && $.fn.DataTable) {
+            $('#achievementsTable').DataTable({
+                responsive: true,
+                order: [[0, 'desc']],
+                pageLength: 10,
+                dom: '<"d-flex justify-content-between align-items-center mb-3"lf>rtip',
+                language: {
+                    search: "",
+                    searchPlaceholder: "Search achievements...",
+                    lengthMenu: "Show _MENU_ entries",
+                    info: "Showing _START_ to _END_ of _TOTAL_ entries",
+                    paginate: {
+                        first: "First",
+                        last: "Last",
+                        next: "Next",
+                        previous: "Previous"
+                    }
+                }
+            });
+        }
+        
+        // Custom search functionality
+        const searchInput = document.getElementById('searchInput');
+        if (searchInput) {
+            searchInput.addEventListener('keyup', function() {
+                const searchTerm = this.value.toLowerCase();
+                
+                // Search in table view
+                const tableRows = document.querySelectorAll('#achievementsTable tbody tr');
+                tableRows.forEach(row => {
+                    const text = row.textContent.toLowerCase();
+                    row.style.display = text.includes(searchTerm) ? '' : 'none';
+                });
+                
+                // Search in card view
+                const cards = document.querySelectorAll('.achievement-card');
+                cards.forEach(card => {
+                    const text = card.textContent.toLowerCase();
+                    card.parentElement.style.display = text.includes(searchTerm) ? '' : 'none';
+                });
+            });
+        }
+        
+        // View toggle functionality
+        const tableViewBtn = document.getElementById('tableView');
+        const cardViewBtn = document.getElementById('cardView');
+        const tableViewContent = document.getElementById('tableViewContent');
+        const cardViewContent = document.getElementById('cardViewContent');
+        
+        if (tableViewBtn && cardViewBtn) {
+            tableViewBtn.addEventListener('click', function() {
+                tableViewBtn.classList.add('active');
+                cardViewBtn.classList.remove('active');
+                tableViewContent.style.display = 'block';
+                cardViewContent.style.display = 'none';
+            });
+            
+            cardViewBtn.addEventListener('click', function() {
+                cardViewBtn.classList.add('active');
+                tableViewBtn.classList.remove('active');
+                cardViewContent.style.display = 'block';
+                tableViewContent.style.display = 'none';
+            });
+        }
+    });
+</script>

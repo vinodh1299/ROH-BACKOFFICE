@@ -1,0 +1,358 @@
+<%- include('../layouts/main') -%>
+
+<div class="dashboard-container">
+    <div class="content-header">
+        <h1 class="page-title">Blogs</h1>
+        <a href="/blogs/add" class="btn btn-glass">
+            <i class="fas fa-plus me-2"></i>
+            Add Blog
+        </a>
+    </div>
+
+    <div class="glass-card">
+        <div class="card-header-custom d-flex justify-content-between align-items-center mb-4">
+            <h3 class="m-0">Blog Posts</h3>
+            <div class="d-flex align-items-center">
+                <div class="search-box me-3">
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="fas fa-search"></i>
+                        </span>
+                        <input type="text" class="form-control" placeholder="Search blogs..." id="searchInput">
+                    </div>
+                </div>
+                <div class="filter-dropdown">
+                    <button class="btn btn-glass dropdown-toggle" type="button" id="filterDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fas fa-filter me-2"></i>
+                        Filter
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="filterDropdown">
+                        <li><a class="dropdown-item" href="#">All Posts</a></li>
+                        <li><a class="dropdown-item" href="#">Published</a></li>
+                        <li><a class="dropdown-item" href="#">Drafts</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="#">Recent</a></li>
+                        <li><a class="dropdown-item" href="#">Oldest</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <% if (blogs.length === 0) { %>
+            <div class="empty-state text-center py-5">
+                <div class="empty-icon mb-4">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <h4>No blogs found</h4>
+                <p class="text-secondary mb-4">Get started by adding your first blog post</p>
+                <a href="/blogs/add" class="btn btn-glass">
+                    <i class="fas fa-plus me-2"></i>
+                    Add Blog
+                </a>
+            </div>
+        <% } else { %>
+            <div class="table-responsive">
+                <table id="blogsTable" class="modern-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Title</th>
+                            <th>Date</th>
+                            <th>Author</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% blogs.forEach(blog => { %>
+                            <tr>
+                                <td><span class="id-badge">#<%= blog.id %></span></td>
+                                <td>
+                                    <div class="blog-title">
+                                        <%= blog.title %>
+                                    </div>
+                                </td>
+                                <td><%= new Date(blog.date).toLocaleDateString() %></td>
+                                <td>
+                                    <div class="author-info">
+                                        <div class="author-avatar">
+                                            <%= blog.username.charAt(0).toUpperCase() %>
+                                        </div>
+                                        <span><%= blog.username %></span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="status-badge published">Published</span>
+                                </td>
+                                <td>
+                                    <div class="action-buttons">
+                                       
+                                        <a href="/blogs/edit/<%= blog.id %>" class="action-btn edit" title="Edit">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        <a href="/blogs/delete/<%= blog.id %>" class="action-btn delete" title="Delete" 
+                                           onclick="return confirm('Are you sure you want to delete this blog?')">
+                                            <i class="fas fa-trash"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+        <% } %>
+    </div>
+</div>
+
+<style>
+.dashboard-container {
+    margin-left: 260px;
+    padding: 2rem;
+    transition: all 0.3s ease;
+}
+
+.card-header-custom {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.search-box .input-group {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.search-box .input-group-text {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+}
+
+.search-box .form-control {
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    padding-right: 1rem;
+}
+
+.search-box .form-control:focus {
+    box-shadow: none;
+}
+
+.empty-state {
+    padding: 3rem 1rem;
+}
+
+.empty-icon {
+    font-size: 4rem;
+    color: var(--primary-color);
+    opacity: 0.7;
+}
+
+.modern-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.modern-table thead th {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 1rem;
+    text-align: left;
+    font-weight: 600;
+    color: var(--text-secondary);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.modern-table tbody tr {
+    transition: all 0.2s ease;
+}
+
+.modern-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.modern-table tbody td {
+    padding: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    vertical-align: middle;
+}
+
+.id-badge {
+    background: rgba(99, 102, 241, 0.2);
+    color: var(--primary-color);
+    padding: 0.25rem 0.5rem;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.blog-title {
+    font-weight: 500;
+    max-width: 300px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.author-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.author-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+    font-size: 0.875rem;
+}
+
+.status-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.status-badge.published {
+    background: rgba(16, 185, 129, 0.2);
+    color: #10b981;
+}
+
+.status-badge.draft {
+    background: rgba(245, 158, 11, 0.2);
+    color: #f59e0b;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.action-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    color: var(--text-secondary);
+}
+
+.action-btn:hover {
+    transform: translateY(-2px);
+}
+
+.action-btn.view:hover {
+    background: rgba(6, 182, 212, 0.2);
+    color: #06b6d4;
+}
+
+.action-btn.edit:hover {
+    background: rgba(245, 158, 11, 0.2);
+    color: #f59e0b;
+}
+
+.action-btn.delete:hover {
+    background: rgba(239, 68, 68, 0.2);
+    color: #ef4444;
+}
+
+@media (max-width: 992px) {
+    .dashboard-container {
+        margin-left: 240px;
+        padding: 1.5rem;
+    }
+    
+    .card-header-custom {
+        flex-direction: column;
+        align-items: flex-start !important;
+        gap: 1rem;
+    }
+    
+    .card-header-custom > div {
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-container {
+        margin-left: 0;
+        padding: 1rem;
+        padding-top: 4rem;
+    }
+    
+    .modern-table {
+        font-size: 0.875rem;
+    }
+    
+    .modern-table thead th,
+    .modern-table tbody td {
+        padding: 0.75rem 0.5rem;
+    }
+    
+    .blog-title {
+        max-width: 200px;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+    
+    .action-btn {
+        width: 32px;
+        height: 32px;
+    }
+}
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Initialize DataTable if needed
+        if (typeof $ !== 'undefined' && $.fn.DataTable) {
+            $('#blogsTable').DataTable({
+                responsive: true,
+                order: [[0, 'desc']],
+                pageLength: 10,
+                dom: '<"d-flex justify-content-between align-items-center mb-3"lf>rtip',
+                language: {
+                    search: "",
+                    searchPlaceholder: "Search blogs...",
+                    lengthMenu: "Show _MENU_ entries",
+                    info: "Showing _START_ to _END_ of _TOTAL_ entries",
+                    paginate: {
+                        first: "First",
+                        last: "Last",
+                        next: "Next",
+                        previous: "Previous"
+                    }
+                }
+            });
+        }
+        
+        // Custom search functionality
+        const searchInput = document.getElementById('searchInput');
+        if (searchInput) {
+            searchInput.addEventListener('keyup', function() {
+                const searchTerm = this.value.toLowerCase();
+                const rows = document.querySelectorAll('#blogsTable tbody tr');
+                
+                rows.forEach(row => {
+                    const text = row.textContent.toLowerCase();
+                    row.style.display = text.includes(searchTerm) ? '' : 'none';
+                });
+            });
+        }
+    });
+</script>

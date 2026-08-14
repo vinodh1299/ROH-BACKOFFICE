@@ -1,0 +1,366 @@
+<%- include('../layouts/main') -%>
+
+<div class="dashboard-container">
+    <div class="content-header">
+        <h1 class="page-title">Add New Event</h1>
+        <a href="/events" class="btn btn-glass">
+            <i class="fas fa-arrow-left me-2"></i>
+            Back to Events
+        </a>
+    </div>
+
+    <div class="glass-card">
+        <div class="card-header-custom mb-4">
+            <h3 class="m-0">Create New Event</h3>
+            <p class="text-secondary mb-0">Fill in the details below to add a new event</p>
+        </div>
+
+        <div class="card-body-custom">
+            <form action="/events/add" method="POST" enctype="multipart/form-data" id="eventForm">
+                <div class="form-group-custom mb-4">
+                    <label for="title" class="form-label-custom">
+                        <i class="fas fa-heading me-2"></i>
+                        Title *
+                    </label>
+                    <input type="text" class="form-control-custom" id="title" name="title" required placeholder="Enter event title">
+                </div>
+
+                <div class="form-group-custom mb-4">
+                    <label for="description" class="form-label-custom">
+                        <i class="fas fa-align-left me-2"></i>
+                        Description *
+                    </label>
+                    <textarea class="form-control-custom" id="description" name="description" rows="6" required placeholder="Provide a detailed description of the event"></textarea>
+                </div>
+
+                <div class="form-group-custom mb-4">
+                    <label for="date" class="form-label-custom">
+                        <i class="fas fa-calendar-alt me-2"></i>
+                        Date *
+                    </label>
+                    <input type="date" class="form-control-custom" id="date" name="date" required>
+                </div>
+
+                <div class="form-group-custom mb-4">
+                    <label for="main_image" class="form-label-custom">
+                        <i class="fas fa-image me-2"></i>
+                        Main Image *
+                    </label>
+                    <div class="file-upload-container">
+                        <input type="file" class="form-control-custom-file" id="main_image" name="main_image" accept="image/*" required>
+                        <label for="main_image" class="file-upload-label">
+                            <i class="fas fa-cloud-upload-alt me-2"></i>
+                            <span id="mainImageText">Choose main image</span>
+                        </label>
+                    </div>
+                    <div class="form-text">Required: Recommended size: 1200x630 pixels</div>
+                </div>
+
+                <div class="form-group-custom mb-4">
+                    <label for="images" class="form-label-custom">
+                        <i class="fas fa-images me-2"></i>
+                        Event Images
+                    </label>
+                    <div class="file-upload-container">
+                        <input type="file" class="form-control-custom-file" id="images" name="images" multiple accept="image/*">
+                        <label for="images" class="file-upload-label">
+                            <i class="fas fa-cloud-upload-alt me-2"></i>
+                            <span id="additionalImagesText">Choose event images</span>
+                        </label>
+                    </div>
+                    <div class="form-text">Optional: You can select multiple images</div>
+                </div>
+
+                <div class="form-group-custom mb-4">
+                    <label for="registration_link" class="form-label-custom">
+                        <i class="fas fa-link me-2"></i>
+                        Registration Link
+                    </label>
+                    <input type="url" class="form-control-custom" id="registration_link" name="registration_link" 
+                           placeholder="https://example.com/register">
+                    <div class="form-text">Optional: Include a link for event registration</div>
+                </div>
+
+                <div class="form-actions">
+                    <a href="/events" class="btn btn-glass-secondary">
+                        <i class="fas fa-times me-2"></i>
+                        Cancel
+                    </a>
+                    <button type="submit" class="btn btn-glass-primary">
+                        <i class="fas fa-save me-2"></i>
+                        Save Event
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+.dashboard-container {
+    margin-left: 260px;
+    padding: 2rem;
+    transition: all 0.3s ease;
+}
+
+.card-header-custom {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.card-body-custom {
+    padding: 2rem 0;
+}
+
+.form-group-custom {
+    position: relative;
+}
+
+.form-label-custom {
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.75rem;
+}
+
+.form-label-custom i {
+    color: var(--primary-color);
+    width: 20px;
+    text-align: center;
+}
+
+.form-control-custom {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: var(--text-primary);
+    padding: 0.875rem 1.25rem;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.form-control-custom:focus {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+    outline: none;
+}
+
+.form-control-custom::placeholder {
+    color: var(--text-secondary);
+    opacity: 0.7;
+}
+
+.form-control-custom-file {
+    display: none;
+}
+
+.file-upload-container {
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+    width: 100%;
+}
+
+.file-upload-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px dashed rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    color: var(--text-secondary);
+    padding: 2rem 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.file-upload-label:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.file-upload-label i {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.form-text {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    margin-top: 0.5rem;
+}
+
+.form-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+    justify-content: flex-end;
+}
+
+.btn-glass-primary {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-weight: 600;
+    padding: 0.875rem 2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-glass-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.btn-glass-primary:hover::before {
+    left: 100%;
+}
+
+.btn-glass-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4);
+    color: white;
+}
+
+.btn-glass-secondary {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--text-primary);
+    font-weight: 600;
+    padding: 0.875rem 2rem;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+}
+
+.btn-glass-secondary:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+    color: var(--text-primary);
+}
+
+/* Date input styling */
+input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.8);
+    cursor: pointer;
+}
+
+input[type="date"]::-webkit-inner-spin-button {
+    display: none;
+}
+
+/* URL input styling */
+input[type="url"]:valid {
+    border-color: rgba(16, 185, 129, 0.5);
+}
+
+/* Textarea styling */
+textarea.form-control-custom {
+    resize: vertical;
+    min-height: 150px;
+}
+
+@media (max-width: 992px) {
+    .dashboard-container {
+        margin-left: 240px;
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-container {
+        margin-left: 0;
+        padding: 1rem;
+        padding-top: 4rem;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+    }
+    
+    .btn-glass-primary, .btn-glass-secondary {
+        width: 100%;
+        justify-content: center;
+    }
+}
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Set today's date as default
+        const dateInput = document.getElementById('date');
+        if (dateInput && !dateInput.value) {
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.value = today;
+        }
+        
+        // File upload label text update
+        const mainImageInput = document.getElementById('main_image');
+        const mainImageText = document.getElementById('mainImageText');
+        const additionalImagesInput = document.getElementById('images');
+        const additionalImagesText = document.getElementById('additionalImagesText');
+        
+        mainImageInput.addEventListener('change', function() {
+            if (this.files && this.files[0]) {
+                mainImageText.textContent = this.files[0].name;
+            } else {
+                mainImageText.textContent = 'Choose main image';
+            }
+        });
+        
+        additionalImagesInput.addEventListener('change', function() {
+            if (this.files && this.files.length > 0) {
+                if (this.files.length === 1) {
+                    additionalImagesText.textContent = this.files[0].name;
+                } else {
+                    additionalImagesText.textContent = `${this.files.length} files selected`;
+                }
+            } else {
+                additionalImagesText.textContent = 'Choose event images';
+            }
+        });
+        
+        // URL validation
+        const urlInput = document.getElementById('registration_link');
+        urlInput.addEventListener('blur', function() {
+            if (this.value && !this.value.startsWith('http://') && !this.value.startsWith('https://')) {
+                this.value = 'https://' + this.value;
+            }
+        });
+        
+        // Form submission with loading state
+        const form = document.getElementById('eventForm');
+        form.addEventListener('submit', function(e) {
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const originalContent = submitBtn.innerHTML;
+            
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Saving...';
+            submitBtn.disabled = true;
+            
+            // Reset button after 5 seconds (in case of slow response)
+            setTimeout(() => {
+                submitBtn.innerHTML = originalContent;
+                submitBtn.disabled = false;
+            }, 5000);
+        });
+    });
+</script>
